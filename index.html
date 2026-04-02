@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Digital Udhaar Diary</title>
+  <meta name="theme-color" content="#4CAF50">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Simple shop ledger</p>
+        <h1>Digital Udhaar Diary</h1>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel customers-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Grahak List</h2>
+            <p class="muted">Naam add karein aur turant hisaab dekhein</p>
+          </div>
+        </div>
+
+        <form id="customerForm" class="stack-form">
+          <label class="field">
+            <span>Customer ka naam</span>
+            <input id="customerName" type="text" maxlength="40" placeholder="Jaise: Ramesh Kirana" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Phone Number (optional)</span>
+            <input id="customerPhone" type="tel" maxlength="16" inputmode="tel" placeholder="Jaise: 9876543210" autocomplete="off">
+          </label>
+          <button class="primary-btn" type="submit">+ Naya Customer</button>
+        </form>
+
+        <label class="field">
+          <span>Grahak dhoondho</span>
+          <input id="customerSearch" type="search" placeholder="NAAM DAAL KAR SEARCH KREIN" autocomplete="off">
+        </label>
+
+        <div id="customerList" class="customer-list"></div>
+      </section>
+
+      <section class="panel details-panel">
+        <div id="emptyState" class="empty-state">
+          <h2>Customer select karein</h2>
+          <p>Baayein side se kisi customer par tap karke uska pura hisaab dekhein.</p>
+        </div>
+
+        <div id="customerDetail" class="detail-view hidden">
+          <div class="detail-head">
+            <div>
+              <h2 id="detailCustomerName"></h2>
+              <p id="detailMeta" class="muted"></p>
+            </div>
+            <button id="deleteCustomerBtn" class="danger-btn" type="button">Delete</button>
+          </div>
+
+          <div class="summary-card">
+            <div>
+              <span class="summary-label">Abhi ka balance</span>
+              <strong id="currentBalance">Rs 0</strong>
+            </div>
+            <p id="balanceHint" class="balance-hint">Sab clear hai</p>
+          </div>
+
+          <form id="customerPhoneForm" class="entry-card" autocomplete="off">
+            <label class="field">
+              <span>Customer Phone</span>
+              <input id="detailCustomerPhone" type="tel" maxlength="16" inputmode="tel" placeholder="WhatsApp number add karein">
+            </label>
+            <button class="ghost-btn" type="submit">Phone Save Karein</button>
+          </form>
+
+          <form id="entryForm" class="entry-card">
+            <div class="entry-toggle">
+              <button class="toggle-btn active" type="button" data-type="udhaar">Udhaar Diya</button>
+              <button class="toggle-btn" type="button" data-type="payment">Payment Mila</button>
+            </div>
+
+            <label class="field">
+              <span>Amount</span>
+              <input id="entryAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Jaise: 250">
+            </label>
+
+            <label id="noteField" class="field">
+              <span>Note</span>
+              <input id="entryNote" type="text" maxlength="80" placeholder="Jaise: Doodh aur bread">
+            </label>
+
+            <button class="primary-btn sticky-action" type="submit">Entry Save Karein</button>
+          </form>
+
+          <div class="action-row">
+            <button id="reminderBtn" class="secondary-btn" type="button">WhatsApp Reminder</button>
+            <button id="newMonthBtn" class="ghost-btn" type="button">New Month Start</button>
+          </div>
+
+          <section class="history-block">
+            <div class="section-head">
+              <h3>Transaction History</h3>
+              <span id="transactionCount" class="pill">0 entries</span>
+            </div>
+            <div id="transactionList" class="transaction-list"></div>
+          </section>
+
+          <section class="history-block archive-block">
+            <div class="section-head">
+              <h3>Pichhle Mahine</h3>
+              <span id="archiveCount" class="pill">0 archives</span>
+            </div>
+            <div id="archiveList" class="archive-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <template id="customerItemTemplate">
+    <button class="customer-card" type="button">
+      <div>
+        <strong class="customer-name"></strong>
+        <p class="customer-subtitle"></p>
+      </div>
+      <span class="customer-balance"></span>
+    </button>
+  </template>
+
+  <template id="transactionItemTemplate">
+    <article class="transaction-item">
+      <div>
+        <div class="transaction-top">
+          <strong class="transaction-amount"></strong>
+          <span class="transaction-date"></span>
+        </div>
+        <p class="transaction-note"></p>
+      </div>
+    </article>
+  </template>
+
+  <template id="archiveItemTemplate">
+    <article class="archive-item">
+      <div class="archive-head">
+        <div>
+          <strong class="archive-month"></strong>
+          <p class="archive-meta"></p>
+        </div>
+        <span class="archive-total"></span>
+      </div>
+      <div class="archive-transactions"></div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
